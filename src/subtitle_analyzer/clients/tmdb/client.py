@@ -13,13 +13,13 @@ BASE_HEADERS = {
 
 def search_series(query: str) -> list[TVSeries]:
     URL = BASE_URL + "/search/tv"
-
+    
     params = {
         "query": query,
     }
     
     response = requests.get(URL, params, headers=BASE_HEADERS)
-
+    
     if response.status_code != 200:
         print(f"GET {URL} returned {response.status_code}: {response.reason}")
         return None

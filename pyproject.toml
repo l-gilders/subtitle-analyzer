@@ -8,12 +8,16 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "httpx>=0.29.0",
+    "pydantic>=2.14.4",
     "requests>=2.34.2",
     "typer>=0.29.4",
 ]
 
 [project.scripts]
-cli = "subtitle_analyzer.cli:app"
+opensubtitles = "subtitle_analyzer.test_cli.opensubtitles:app"
+local-storage = "subtitle_analyzer.test_cli.local_storage:app"
+retrofit = "subtitle_analyzer.test_cli.retrofit:app"
 
 [build-system]
 requires = ["uv_build>=0.13.5,<0.14.0"]
