@@ -3,8 +3,8 @@ import typer
 
 from pprint import pprint
 
-from subtitle_analyzer.providers.opensubtitles import client
-from subtitle_analyzer.providers.opensubtitles.models import *
+from suban.clients.opensubtitles import client
+from suban.clients.opensubtitles.models import *
 
 app = typer.Typer()
 

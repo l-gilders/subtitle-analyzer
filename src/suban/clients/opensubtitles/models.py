@@ -7,8 +7,8 @@ from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict, Field, PlainSerializer
 
-from subtitle_analyzer.domain.models import BaseDTO
-from subtitle_analyzer.domain.types import ImdbID, MediaType
+from suban.domain.models import BaseDTO
+from suban.domain.types import ImdbID, MediaType
 
 # ==========================
 #          Files

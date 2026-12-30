@@ -1,0 +1,1 @@
+This is a project aimed at searching for subtitles and analyzing them. The core tech stack is Tmdb for the media search, opensubtitles for the srt downloads and spaCy for the NLP, project is written in python.

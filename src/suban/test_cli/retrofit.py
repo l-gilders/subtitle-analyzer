@@ -4,17 +4,17 @@ import json
 
 from typer import Typer
 
-from subtitle_analyzer.clients.tmdb import client as TmdbClient
-from subtitle_analyzer.clients.opensubtitles import client as OpenSubClient
-from subtitle_analyzer.storage.local import LocalPersistence
+from suban.clients.tmdb import client as TmdbClient
+from suban.clients.opensubtitles import client as OpenSubClient
+from suban.storage.local import LocalStorage
 
-from subtitle_analyzer.clients.opensubtitles.models import SearchQuery
-from subtitle_analyzer.domain.models import FileInfo, MediaInfo
-from subtitle_analyzer.domain.types import ImdbID, MediaType
+from suban.clients.opensubtitles.models import SearchQuery
+from suban.domain.models import FileInfo, MediaInfo
+from suban.domain.types import ImdbID, MediaType
 
 class RetroFit:
     def retrofit(self):
-        self.p = LocalPersistence()
+        self.p = LocalStorage()
 
         self.parent_imdb_id = 417299
 
@@ -73,7 +73,7 @@ def retrofit():
 
 @app.command()
 def verify():
-    p = LocalPersistence()
+    p = LocalStorage()
 
     files = os.listdir(p.SUBTITLES_PATH)
     files = list([ int(f.removesuffix('.srt')) for f in files if f != 'index.json' ])
@@ -87,6 +87,33 @@ def verify():
     print(files)
     print(index)
     print(files == index)
+
+@app.command()
+def add_types():
+    from suban.domain.models import FileInfo, MovieInfo, MediaInfo, EpisodeInfo
+    from pprint import pprint
+    from pathlib import Path
+
+    path = Path("/home/louis/projects/subtitle-analyzer/subtitles/index.json")
+                
+    with open(path) as f:
+        indices = dict(json.load(f))
+
+    pprint(indices, indent=3)
+
+    for index in indices.values():
+        if index['media_info']['imdb_id'] is None:
+            index['media_info']['type'] = 'tv'
+            index['media_info'] = EpisodeInfo.model_validate(index['media_info']).model_dump()
+        else:
+            index['media_info']['type'] = 'movie'
+            index['media_info'] = MovieInfo.model_validate(index['media_info']).model_dump()
+
+    print('-----------------------------------------------')
+    pprint(indices, indent=3)
+
+    with open(path, 'w') as f:
+        json.dump(indices, f, indent=3)
 
 if __name__ == '__main__':
     app()

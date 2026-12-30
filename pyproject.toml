@@ -1,24 +1,33 @@
 [project]
-name = "subtitle-analyzer"
+name = "suban"
 version = "0.1.0"
-description = "Add your description here"
+description = "A subtitle analyzation tool"
 readme = "README.md"
 authors = [
     { name = "louis", email = "louisgildersleeve06@gmail.com" }
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "es-dep-news-trf",
     "httpx>=0.29.0",
     "pydantic>=2.14.4",
     "requests>=2.34.2",
+    "spacy[transformers]>=3.8.21",
+    "torch<2.16",
     "typer>=0.29.4",
 ]
 
 [project.scripts]
-opensubtitles = "subtitle_analyzer.test_cli.opensubtitles:app"
-local-storage = "subtitle_analyzer.test_cli.local_storage:app"
-retrofit = "subtitle_analyzer.test_cli.retrofit:app"
+opensubtitles = "suban.test_cli.opensubtitles:app"
+tmdb = "suban.test_cli.tmdb:app"
+local-storage = "suban.test_cli.local_storage:app"
+retrofit = "suban.test_cli.retrofit:app"
+processing = "suban.test_cli.processing:app"
+cli = "suban.cli:app"
 
 [build-system]
 requires = ["uv_build>=0.13.5,<0.14.0"]
 build-backend = "uv_build"
+
+[tool.uv.sources]
+es-dep-news-trf = { url = "https://github.com/explosion/spacy-models/releases/download/es_dep_news_trf-3.8.0/es_dep_news_trf-3.8.0-py3-none-any.whl" }
